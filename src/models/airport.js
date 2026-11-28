@@ -46,7 +46,7 @@ module.exports = (sequelize, DataTypes) => {
      },
     cityId: { 
       type: DataTypes.INTEGER, 
-      allowNull: true 
+      allowNull: false, 
     },
     country: { 
       type: DataTypes.STRING, 

@@ -26,7 +26,7 @@ module.exports = {
       },
       cityId: { 
         type: Sequelize.INTEGER, 
-        allowNull: true 
+        allowNull: false 
       },
       country: { 
         type: Sequelize.STRING, 
