@@ -42,6 +42,7 @@ async function createFlight(req, res) {
 /**
  * GET : /flights
  * query-params : { trips : 'DEL-BLR' }
+ * query-params : { trips : 'DEL-BLR', price : '1000-5000', travellers : 200 }
  */
 
 async function getAllFlights(req, res) {

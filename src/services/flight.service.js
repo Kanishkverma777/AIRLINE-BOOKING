@@ -3,6 +3,7 @@ const AppError = require('../utils/errors/app.error');
 const flightRepository = new FlightRepository();
 const { StatusCodes } = require('http-status-codes');
 const { compareTime } = require('../utils/helpers/dateTime.helper');
+const { Op } = require('sequelize');
 
 
 
@@ -53,7 +54,22 @@ async function getAllFlights(query) {
         [departureAirportId, arrivalAirportId] = query.trips.split('-');
         customFilter.departureAirportId = departureAirportId;
         customFilter.arrivalAirportId = arrivalAirportId;
-    
+    }
+
+    // price => 1000-5000
+
+    if (query.price) {
+        [minPrice, maxPrice] = query.price.split('-');
+        customFilter.price = {
+            [Op.between]: [minPrice, (maxPrice == undefined ? 100000 : maxPrice)],
+        };
+    }
+
+    // travellers => 100
+    if (query.travellers) {
+        customFilter.totalSeats = {
+            [Op.gte]: query.travellers,
+        };
     }
 
     try {    
