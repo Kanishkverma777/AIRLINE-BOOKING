@@ -12,5 +12,15 @@ const { FlightMiddleware } = require('../../middleware')
 
 router.post('/',FlightMiddleware.validateCreateRequest, FlightController.createFlight);
 
+/**
+ * api : /api/v1/flights?trips=DEL-BLR
+ * method : GET
+ * access : PUBLIC
+ * description : get all flights
+ * query-params : { trips : 'DEL-BLR' }
+ */
+
+router.get('/', FlightController.getAllFlights);
+
 
 module.exports = router;

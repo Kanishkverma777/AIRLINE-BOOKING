@@ -40,6 +40,34 @@ async function createFlight(data) {
     }
 }
 
+
+// To get all flights object from the database
+
+async function getAllFlights(query) {
+
+    let customFilter = {};
+
+    // trips => DEL-BLR
+
+    if (query.trips) {
+        [departureAirportId, arrivalAirportId] = query.trips.split('-');
+        customFilter.departureAirportId = departureAirportId;
+        customFilter.arrivalAirportId = arrivalAirportId;
+    
+    }
+
+    try {    
+        
+        const flights = await flightRepository.getAllFlights(customFilter);
+        return flights;
+
+    }catch(error) {
+        throw new AppError('Cannnot fetch all flights', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+
+} 
+
 module.exports = {
     createFlight,
+    getAllFlights,
 }

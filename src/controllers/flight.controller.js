@@ -39,6 +39,31 @@ async function createFlight(req, res) {
     }  
 }
 
+/**
+ * GET : /flights
+ * query-params : { trips : 'DEL-BLR' }
+ */
+
+async function getAllFlights(req, res) {
+
+    try{ 
+
+        const flights = await FlightService.getAllFlights(req.query);
+        successResponse.data = flights;
+        return res
+                .status(StatusCodes.OK)
+                .json( successResponse );
+
+    }catch(error){
+        errorResponse.error = error;
+        return res
+                .status(error.statusCode)
+                .json( errorResponse );
+    }
+}
+
+
 module.exports = {
     createFlight,
+    getAllFlights,
 }
