@@ -47,6 +47,7 @@ async function createFlight(data) {
 async function getAllFlights(query) {
 
     let customFilter = {};
+    let endingTripDate = ' 23:59:59' ;
 
     // trips => DEL-BLR
 
@@ -66,9 +67,18 @@ async function getAllFlights(query) {
     }
 
     // travellers => 100
+
     if (query.travellers) {
         customFilter.totalSeats = {
             [Op.gte]: query.travellers,
+        };
+    }
+
+    // date => 2026-12-05
+    
+    if (query.tripDate) {
+        customFilter.departureTime = {
+            [Op.between]: [query.tripDate, query.tripDate + endingTripDate ]
         };
     }
 
