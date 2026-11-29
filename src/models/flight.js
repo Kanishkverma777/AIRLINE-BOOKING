@@ -24,11 +24,13 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
   Flight.init({
+
     flightNumber: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true
     },
+
     airplaneId: {
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -38,15 +40,17 @@ module.exports = (sequelize, DataTypes) => {
       },
       onDelete: 'CASCADE'
     },
+
     departureAirportId: {
       type: DataTypes.STRING,
       allowNull: false,
       references: {
         table: 'Airports',
-        field: 'code              '
+        field: 'code'
       },
       onDelete: 'CASCADE'
     },
+
     arrivalAirportId: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -56,25 +60,31 @@ module.exports = (sequelize, DataTypes) => {
       },
       onDelete: 'CASCADE'
     },
+
     departureTime: {
       type: DataTypes.DATE,
       allowNull: false
     },
+
     arrivalTime: {
       type: DataTypes.DATE,
       allowNull: false
     },
+
     price: {
       type: DataTypes.INTEGER,
       allowNull: false
     },
+
     boardingGate: {
       type: DataTypes.STRING    
     },
+
     totalSeats: {
       type: DataTypes.INTEGER,
       allowNull: false
     }
+    
   }, {
     sequelize,
     modelName: 'Flight',
