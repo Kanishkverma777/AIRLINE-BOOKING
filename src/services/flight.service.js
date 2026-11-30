@@ -47,6 +47,7 @@ async function createFlight(data) {
 async function getAllFlights(query) {
 
     let customFilter = {};
+    let sortFilter = {};
     let endingTripDate = ' 23:59:59' ;
 
     // trips => DEL-BLR
@@ -82,9 +83,17 @@ async function getAllFlights(query) {
         };
     }
 
+    // sort => price_asc or price_desc
+    
+    if (query.sort) {
+        const params = query.sort.split(',');
+        const sortFilters = params.map((param) => param.split('_'));
+        sortFilter = sortFilters;
+    }
+
     try {    
         
-        const flights = await flightRepository.getAllFlights(customFilter);
+        const flights = await flightRepository.getAllFlights(customFilter , sortFilter);
         return flights;
 
     }catch(error) {

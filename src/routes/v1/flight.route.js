@@ -17,7 +17,7 @@ router.post('/',FlightMiddleware.validateCreateRequest, FlightController.createF
  * method : GET
  * access : PUBLIC
  * description : get all flights
- * query-params : { trips : 'DEL-BLR', price : '1000-5000', travellers : 200, tripDate : '2023-06-01' }
+ * query-params : { trips : 'DEL-BLR', price : '1000-5000', travellers : 200, tripDate : '2023-06-01' , sort : 'price_asc' }
  */
 
 router.get('/', FlightController.getAllFlights);
