@@ -14,7 +14,8 @@ module.exports = (sequelize, DataTypes) => {
       this.belongsTo(models.City, {
         foreignKey: 'cityId',
         onDelete: 'CASCADE',
-        onUpdate: 'CASCADE'
+        onUpdate: 'CASCADE',
+        as: 'cityDetails'
       });
       this.hasMany(models.Flight, {
         foreignKey: 'departureAirportId',

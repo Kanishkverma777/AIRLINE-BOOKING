@@ -47,7 +47,7 @@ async function createFlight(data) {
 async function getAllFlights(query) {
 
     let customFilter = {};
-    let sortFilter = {};
+    let sortFilter = [];
     let endingTripDate = ' 23:59:59' ;
 
     // trips => DEL-BLR
