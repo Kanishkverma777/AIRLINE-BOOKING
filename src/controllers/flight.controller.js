@@ -63,8 +63,31 @@ async function getAllFlights(req, res) {
     }
 }
 
+/**
+ * GET : /flights/:id
+ * req-params : { id : 1 }
+ */
+
+async function getFlight(req, res) {
+
+    try{ 
+
+        const flight = await FlightService.getFlight(req.params.id);
+        successResponse.data = flight;
+        return res
+                .status(StatusCodes.OK)
+                .json( successResponse );
+
+    }catch(error){
+        errorResponse.error = error;
+        return res
+                .status(error.statusCode)
+                .json( errorResponse );
+    }
+}
 
 module.exports = {
     createFlight,
     getAllFlights,
+    getFlight,
 }

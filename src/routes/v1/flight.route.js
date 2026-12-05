@@ -22,5 +22,14 @@ router.post('/',FlightMiddleware.validateCreateRequest, FlightController.createF
 
 router.get('/', FlightController.getAllFlights);
 
+/**
+ * api : /api/v1/flights/:id
+ * method : GET
+ * access : PUBLIC
+ * description : get a flight by id
+ */  
+
+router.get('/:id', FlightController.getFlight);
+
 
 module.exports = router;

@@ -102,7 +102,26 @@ async function getAllFlights(query) {
 
 } 
 
+// To get a single flight object from the database
+
+async function getFlight(id) {
+
+    try {    
+        
+        const flight = await flightRepository.get(id);
+        return flight ;
+
+    }catch(error) {
+        if( error.statusCode == StatusCodes.NOT_FOUND) {
+            throw new AppError('The flight you requested is not available', error.statusCode);
+        }
+        throw new AppError('Cannnot fetch all flights', StatusCodes.INTERNAL_SERVER_ERROR);
+    }
+    
+} 
+
 module.exports = {
     createFlight,
     getAllFlights,
+    getFlight,
 }
